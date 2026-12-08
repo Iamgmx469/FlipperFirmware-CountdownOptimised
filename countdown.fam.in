@@ -1,0 +1,23 @@
+App(
+    appid="countdown_srv",
+    name="Countdown Service",
+    apptype=FlipperAppType.SERVICE,
+    entry_point="countdown_srv",
+    cdefines=["SRV_COUNTDOWN"],
+    requires=["gui", "notification"],
+    sources=["countdown_service.c"],
+    stack_size=2 * 1024,
+    order=1000,
+)
+
+# External app: lives on the SD card, so it costs no firmware flash.
+App(
+    appid="countdown_app",
+    name="Countdown Timer",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="countdown_settings_app",
+    requires=["gui"],
+    sources=["countdown_settings.c"],
+    stack_size=2 * 1024,
+    fap_category="Tools",
+)
